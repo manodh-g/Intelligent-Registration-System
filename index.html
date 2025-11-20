@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Intelligent Registration System</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Create Your Account</h1>
+        <p>Fill in the details below to complete your registration</p>
+    </div>
+
+    <form id="regForm" novalidate>
+        
+        <div class="row">
+            <div class="field">
+                <label>Title *</label>
+                <select id="title">
+                    <option value="">Select</option>
+                    <option>Mr</option>
+                    <option>Ms</option>
+                    <option>Mrs</option>
+                </select>
+                <span class="error"></span>
+            </div>
+
+            <div class="field">
+                <label>First Name *</label>
+                <input type="text" id="firstName" placeholder="Enter your first name">
+                <span class="error"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label>Last Name *</label>
+                <input type="text" id="lastName" placeholder="Enter your last name">
+                <span class="error"></span>
+            </div>
+            <div class="field">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="18+" min="1">
+                <span class="error"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Email *</label>
+            <input type="email" id="email" placeholder="yourname@example.com">
+            <p class="suggestion" id="emailSuggestion"></p>
+            <span class="error"></span>
+        </div>
+
+        <div class="field">
+            <label>Phone *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210">
+            <span class="error"></span>
+        </div>
+
+        <div class="row">
+            <div class="field">
+                <label>Country</label>
+                <select id="country"></select>
+                <span class="error"></span>
+            </div>
+            <div class="field">
+                <label>State</label>
+                <select id="state" disabled></select>
+                <span class="error"></span>
+            </div>
+            <div class="field">
+                <label>City</label>
+                <select id="city" disabled></select>
+                <span class="error"></span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Password *</label>
+            <input type="password" id="password" placeholder="Create a strong password">
+            <div class="pwd-strength">
+                <div class="bar" id="pwdBar"></div>
+            </div>
+            <ul class="pwd-rules">
+                <li id="rule-length">• At least 8 characters</li>
+                <li id="rule-upper">• Uppercase letter</li>
+                <li id="rule-number">• Number</li>
+                <li id="rule-symbol">• Symbol</li>
+            </ul>
+            <span class="error"></span>
+        </div>
+
+        <div class="field">
+            <label>Confirm Password *</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter password">
+            <span class="error"></span>
+        </div>
+
+        <div class="field terms">
+            <label><input type="checkbox" id="terms"> I accept the Terms & Conditions *</label>
+            <span class="error"></span>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+
+    </form>
+
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <div class="circle">
+            <div class="tick"></div>
+        </div>
+        <h2>Registration Successful</h2>
+        <p>Your form has been submitted successfully.</p>
+        <button onclick="closeModal()">OK</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
